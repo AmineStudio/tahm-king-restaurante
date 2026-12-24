@@ -106,6 +106,15 @@ npx cap open android
 
 ## Configuración de Firebase
 
+En `main`, los archivos con la configuración real no están en el repositorio. Antes de compilar, créalos a partir del ejemplo:
+
+```bash
+cp src/environments/environment.example.ts src/environments/environment.ts
+cp src/environments/environment.example.ts src/environments/environment.prod.ts
+```
+
+Después, rellena los valores en los dos y, en `environment.prod.ts`, cambia `production` a `true`.
+
 Los sprints que usan Firebase necesitan las credenciales del proyecto en `src/environments/environment.ts`, con la forma:
 
 ```typescript
@@ -128,7 +137,7 @@ Estos valores se obtienen en la consola de Firebase, en **Configuración del pro
 
 Ten en cuenta lo siguiente respecto a la seguridad del proyecto:
 
-- **Credenciales de Firebase:** las claves de configuración de Firebase (`apiKey`, `authDomain`, etc.) son identificadores de cliente y son públicas por diseño; van embebidas en cualquier app web o móvil, por lo que su exposición no compromete por sí sola el proyecto. Aun así, como buena práctica se recomienda **no versionar** `environment.ts` con las claves reales: puede mantenerse un fichero `environment.example.ts` con la estructura y valores de relleno, e ignorar el fichero real en `.gitignore`.
+- **Credenciales de Firebase:** las claves de configuración de Firebase (`apiKey`, `authDomain`, etc.) son identificadores de cliente y son públicas por diseño; van embebidas en cualquier app web o móvil, por lo que su exposición no compromete por sí sola el proyecto. Aun así, como buena práctica, `environment.ts` y `environment.prod.ts` **no se versionan** en `main`: solo se incluye `environment.example.ts`, con valores de relleno, y los reales están en `.gitignore`.
 - **Reglas de seguridad:** la protección real de los datos **no depende de ocultar la `apiKey`**, sino de las **reglas de seguridad de Firestore** y de la configuración de Firebase Authentication. Las reglas deben restringir el acceso (por ejemplo: lectura pública del catálogo, y escritura o acceso a perfiles solo para usuarios autenticados y sobre sus propios documentos), evitando dejarlas en modo totalmente abierto (`allow read, write: if true;`).
 - **Secretos sensibles:** nunca deben subirse al repositorio claves de cuentas de servicio (Admin SDK), tokens de APIs de pago ni contraseñas; esos sí son secretos reales.
 
