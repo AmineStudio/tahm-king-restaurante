@@ -8,7 +8,7 @@ El proyecto se desarrolló como **trabajo en equipo** y de forma **incremental a
 
 - Miguel Alonso Corimanya Rojas
 - Yenedey Morán Delgado
-- Amine Allah Saidani
+- Amine Allah Saidani: backend, una parte del frontend, depuración de errores y pruebas manuales
 
 ## Descripción general
 
