@@ -68,3 +68,10 @@ testem.log
 # System files
 .DS_Store
 Thumbs.db
+
+# Configuración de Firebase (usar environment.example.ts como plantilla)
+/src/environments/environment.ts
+/src/environments/environment.prod.ts
+
+# Claves de cuentas de servicio
+serviceAccountKey.json
